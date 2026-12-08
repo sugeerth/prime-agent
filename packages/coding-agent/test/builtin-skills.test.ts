@@ -227,6 +227,15 @@ describe("builtin skills", () => {
 			expect(skills.map((s) => s.name)).toContain("skill-creator");
 		});
 
+		it("loads the bundled rental-deals skill as a python skill", () => {
+			const { skills } = loadSkillsFromDir({ dir: getBundledSkillsDir(), source: "builtin" });
+
+			const rentalDeals = skills.find((s) => s.name === "rental-deals");
+			expect(rentalDeals).toBeDefined();
+			expect(rentalDeals?.kind).toBe("python");
+			expect(rentalDeals?.kind === "python" && rentalDeals.python.importName).toBe("rental_deals");
+		});
+
 		it("loads the bundled goal skill as a python skill", () => {
 			const { skills } = loadSkillsFromDir({ dir: getBundledSkillsDir(), source: "builtin" });
 
