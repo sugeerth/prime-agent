@@ -1,0 +1,16 @@
+[project]
+name = "prime-agent-skill-arxiv"
+version = "0.1.0"
+description = "arXiv research skill for Prime Agent: search, read, cite, and watch papers."
+requires-python = ">=3.10"
+dependencies = ["httpx>=0.27,<1", "beautifulsoup4>=4.12"]
+
+[project.scripts]
+arxiv = "rlm.skill:cli"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/arxiv"]

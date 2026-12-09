@@ -227,6 +227,15 @@ describe("builtin skills", () => {
 			expect(skills.map((s) => s.name)).toContain("skill-creator");
 		});
 
+		it("loads the bundled arxiv skill as a python skill", () => {
+			const { skills } = loadSkillsFromDir({ dir: getBundledSkillsDir(), source: "builtin" });
+
+			const arxiv = skills.find((s) => s.name === "arxiv");
+			expect(arxiv).toBeDefined();
+			expect(arxiv?.kind).toBe("python");
+			expect(arxiv?.kind === "python" && arxiv.python.importName).toBe("arxiv");
+		});
+
 		it("loads the bundled goal skill as a python skill", () => {
 			const { skills } = loadSkillsFromDir({ dir: getBundledSkillsDir(), source: "builtin" });
 
